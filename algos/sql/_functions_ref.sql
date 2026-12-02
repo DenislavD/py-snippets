@@ -1,0 +1,40 @@
+-- Useful SQL functions
+
+NULLIF(clan,'') -- sets '' to NULL
+
+date_trunc('month', created_at);
+
+UNNEST(Array[1, 2, 3, 4]); -- to column
+SELECT MIN(a) FROM UNNEST(Array[1, 2, 3, 4]) AS a; -- with FROM LATERAL??
+array_agg(age) -- opposite of UNNEST
+
+CONCAT_WS(' ', prefix, first, last, suffix) as title
+GREATEST(1, 3) AND LEAST(3, 1)
+
+WITH RECURSIVE t AS (
+  SELECT non-recursive
+ UNION ALL
+  SELECT recursive self-referencing
+)
+
+
+
+
+
+
+
+
+
+-- Combos
+WITH special_sales AS (
+  SELECT * FROM sales WHERE price > 90
+)
+SELECT * FROM departments 
+WHERE id IN (SELECT department_id FROM special_sales); -- semi-join :O
+
+
+
+
+-- Notes
+HAVING count(name) >= 10 -- cannot use the SELECT alias here
+

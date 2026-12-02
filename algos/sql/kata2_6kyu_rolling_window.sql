@@ -5,6 +5,7 @@ WITH data AS (
             PARTITION BY customer_id
             ORDER BY date ASC
             RANGE BETWEEN INTERVAL '2' DAY PRECEDING AND CURRENT ROW -- key!!
+            -- RANGE '2 days' PRECEDING
         )) AS a_names
     FROM customers
 )
