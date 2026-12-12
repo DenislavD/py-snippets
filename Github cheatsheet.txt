@@ -26,6 +26,8 @@ git push -u origin main         Push
 
 1. Git clone into existing directory
 git init
+git config --global credential.helper store
+# use github access token instead of password
 git remote add origin PATH/TO/REPO
 git pull origin main
 git branch --set-upstream-to=origin/main main
