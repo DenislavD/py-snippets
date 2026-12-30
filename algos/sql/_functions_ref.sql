@@ -17,7 +17,7 @@ WITH RECURSIVE t AS (
   SELECT recursive self-referencing
 )
 
-
+SELECT 0.12345::NUMERIC(4, 3) # 0.123: 4 total digits, 3 of them after the decimal
 
 
 
@@ -32,7 +32,26 @@ WITH special_sales AS (
 SELECT * FROM departments 
 WHERE id IN (SELECT department_id FROM special_sales); -- semi-join :O
 
+-- pivot in SQL
+SELECT * FROM CROSSTAB('
+SELECT p.name, d.detail, COALESCE(COUNT(*), 0) as val
+  FROM products AS p
+  LEFT JOIN details AS d ON p.id = d.product_id
+  GROUP BY p.name, d.detail
+  ORDER BY 1, 2', -- first and second column
+  'SELECT DISTINCT(detail) FROM details ORDER BY 1')
+AS ct(name text, bad bigint, good bigint, ok bigint);
 
+-- Lateral join for Top N
+SELECT c.id AS category_id, c.category, p.title, p.views, p.id AS post_id
+FROM categories AS c
+LEFT JOIN LATERAL ( -- executes it for every row, like correlated subquery
+  SELECT * FROM posts AS p
+  WHERE p.category_id = c.id
+  ORDER BY p.views DESC, p.id
+  LIMIT 2
+) as p ON true
+ORDER BY c.category, p.views DESC, p.id;
 
 
 -- Notes
